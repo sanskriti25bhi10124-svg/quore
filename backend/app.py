@@ -4,6 +4,7 @@ import threading
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from flask_socketio import SocketIO
+import demo_data
 import queue_logic as q
 from db import connect, init_db
 
@@ -88,8 +89,7 @@ def staff_action(action):
                 raise ValueError("Resume the queue first")
             q.call_next(con)
         elif action == "demo":
-            for name in ["Asha", "Ravi", "Meena", "Kabir", "Farah"]:
-                q.add_patient(con, name + " (demo)")
+            demo_data.seed(con)
         elif action == "reset":
             con.execute("DELETE FROM patients WHERE day=?", (q.today(),))
         else:

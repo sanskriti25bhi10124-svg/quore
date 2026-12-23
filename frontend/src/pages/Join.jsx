@@ -16,16 +16,17 @@ export default function Join() {
   }
 
   return (
-    <main>
+    <main className="phone">
       <h1>Qure</h1>
-      <p>Join the queue and wait wherever you're comfortable.</p>
-      <form onSubmit={join}>
+      <p>Take a token and follow your place in line from your phone.</p>
+      <form className="card" onSubmit={join}>
         <label htmlFor="name">Your first name</label>
         <input id="name" value={name} maxLength={40} required
           onChange={(e) => setName(e.target.value)} />
         <button>Get my token</button>
+        {error && <p className="error">{error}</p>}
       </form>
-      {error && <p className="error">{error}</p>}
+      <p className="muted">We only ask for your name.</p>
     </main>
   );
 }
